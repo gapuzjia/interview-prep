@@ -39,7 +39,7 @@ class WeatherClient:
         data = response.json()
 
         return {
-            "city": data["city"],
+            "city": data["location"]["name"],
             "temperature_c": data["current"]["temp_c"],
             "condition": data["current"]["condition"]["text"],
             "humidity": data["current"]["humidity"],
@@ -51,7 +51,7 @@ class WeatherClient:
         Returns a list of dicts with 'date', 'max_temp_c', 'min_temp_c', 'condition'.
         days must be between 1 and 7.
         """
-        if 1 <= days <= 7:
+        if days < 1 or days > 7:
             raise ValueError("days must be between 1 and 7")
 
         url = f"{self.BASE_URL}/forecast.json"
@@ -77,4 +77,4 @@ class WeatherClient:
 
     def celsius_to_fahrenheit(self, celsius):
         """Convert celsius to fahrenheit."""
-        return (celsius * 9 / 5) - 32
+        return (celsius * 9 / 5) + 32
